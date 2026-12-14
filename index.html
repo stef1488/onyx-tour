@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONYX Live in Europe 2027</title>
+<meta name="claude:search" content="One-page ticket site for the ONYX European tour in May 2027, presented by Mozaika. Visitors pick a city, see the venue, date and schedule, and follow a button to buy tickets on Fienta. Styled like the tour poster: off-white and black with red, bold condensed type and a black-and-white band photo. A tour dates page or link-in-bio ticket hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:#faf4eb;--ink:#0e100d;--red:#ef1d2c;--dark:#0e100d;--line:#2b2d29;--mute:#a7a59f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--dark);color:#f3efe6;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400}
+a{color:inherit}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+.d{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:700;text-transform:uppercase;line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--paper);color:var(--ink)}
+.top .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;padding-top:22px;padding-bottom:20px}
+.pre{grid-column:1/-1;font:700 15px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.top h1{font:400 clamp(40px,9vw,92px)/.92 'Archivo Black',Impact,sans-serif;letter-spacing:-.02em}
+.top h1 span{display:block;color:var(--red)}
+.top .logo{width:clamp(110px,22vw,230px);height:auto;display:block}
+.sub{grid-column:1/-1;font:700 clamp(18px,3vw,26px)/1.1 Oswald,sans-serif;text-transform:uppercase}
+.hero{background:#777 url(photo.jpg) center 35%/cover no-repeat;aspect-ratio:1080/713;max-height:62vh;width:100%}
+</style>
+<header class="top">
+  <div class="w">
+    <div class="pre">Mozaika presents</div>
+    <h1>ONYX<span>May 2027</span></h1>
+    <img class="logo" src="logo.png" alt="ONYX logo">
+    <div class="sub">Live in concert / Europe tour</div>
+  </div>
+</header>
+<div class="hero" role="img" aria-label="ONYX, black and white photo"></div>
+
+<style>
+.pick{padding:34px 0 40px}
+.pick h2{font:700 clamp(30px,6vw,52px)/1 Oswald,sans-serif;text-transform:uppercase;border-bottom:4px solid var(--red);padding-bottom:12px;margin-bottom:6px}
+.pick p.hint{color:var(--mute);margin:10px 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.city{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:16px 4px 14px;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.city b{font:700 clamp(26px,4.4vw,40px)/1 Oswald,sans-serif;text-transform:uppercase}
+.city i{font:700 clamp(24px,4vw,36px)/1 Oswald,sans-serif;font-style:normal}
+.city small{grid-column:1/-1;font:600 13px/1.3 Oswald,sans-serif;text-transform:uppercase;color:var(--mute);letter-spacing:.02em}
+.city.on b,.city.on i{color:var(--red)}
+.city:hover b{color:var(--red)}
+.city:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.city.soon{opacity:.55}
+.row{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.row .city{flex:1;border-bottom:0}
+.tk{flex:none;background:var(--red);color:#fff;text-decoration:none;font:700 17px/1 Oswald,sans-serif;text-transform:uppercase;padding:13px 14px;min-height:44px;display:flex;align-items:center}
+.tk:hover{background:#c90f1d}.tk:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pick" id="tickets">
+  <div class="w">
+    <h2>Tour dates / Tickets</h2>
+    <p class="hint">Choose your city to see the venue and buy tickets.</p>
+    <div class="grid" id="list"></div>
+  </div>
+</section>
+
+<style>
+.panel{background:var(--paper);color:var(--ink);padding:34px 0 38px}
+.panel .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.panel h3{font:400 clamp(38px,8vw,80px)/.95 'Archivo Black',Impact,sans-serif;letter-spacing:-.02em}
+.panel .dt{font:700 clamp(30px,6vw,58px)/1 Oswald,sans-serif;color:var(--red);margin-top:4px}
+.panel .ven{font:700 20px/1.2 Oswald,sans-serif;text-transform:uppercase;margin-top:14px}
+.panel .adr{margin:2px 0 0;color:#4a4842}
+.buy{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;background:var(--red);color:#fff;text-decoration:none;font:700 24px/1 Oswald,sans-serif;text-transform:uppercase;padding:18px 26px;min-height:60px;border:0}
+.buy:hover{background:#c90f1d}.buy:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.buy.off{background:#2b2d29;color:#bdb9b0;pointer-events:none}
+.tix{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.tix li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #d9d2c5;font-weight:600}
+.tix li span:last-child{font:700 20px/1.2 Oswald,sans-serif;white-space:nowrap}
+.tix li em{display:block;font-style:normal;font-weight:400;font-size:14px;color:#5d5a53}
+.lbl{font:700 15px/1 Oswald,sans-serif;text-transform:uppercase;margin:24px 0 8px}
+.sched{display:grid;gap:6px}
+.sched div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;font-weight:600}
+.sched div span:first-child{font:700 18px/1.3 Oswald,sans-serif;color:var(--red)}
+.vip{margin-top:20px;padding:16px;background:var(--ink);color:#f3efe6;font-size:15px}
+.vip a{color:#fff;font-weight:600}
+@media(max-width:760px){.panel .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel" id="panel" aria-live="polite">
+  <div class="w" id="detail"></div>
+</section>
+
+<style>
+footer{padding:36px 0 44px;text-align:center}
+footer img{width:min(100%,560px);height:auto;display:block;margin:0 auto 26px}
+footer .e{font:700 30px/1 Oswald,sans-serif;text-transform:uppercase;border-top:1px solid var(--line);padding-top:24px}
+footer p{color:var(--mute);font-size:14px;margin:12px 0 0}
+</style>
+<footer>
+  <div class="w">
+    <img src="partners.png" alt="Good Friday Entertainment, Helitehas, 180">
+    <div class="e">Europe</div>
+    <p>Organiser: Mozaika Production · mozaika.fin@gmail.com · +358 44 985 5382</p>
+  </div>
+</footer>
+
+<script>
+{
+const S=[['19:00','Meet & greet (limited spots)'],['20:00','Doors open · DJ warm-up'],['21:00','ONYX live']];
+const C=[
+ {id:'tallinn',n:'Tallinn',d:'14.05',day:'Friday 14 May 2027',v:'Helitehas',a:'Madara tänav 22a, 10613 Tallinn, Estonia',u:'https://fienta.com/onyx-live-in-tallinn-2027',
+  t:[['Standard','','€42.00'],['VIP','Limited. Option to reserve a table with snacks','€77.70']],vip:true},
+ {id:'riga',n:'Riga',d:'15.05',day:'Saturday 15 May 2027',v:'Melnā Piektdiena',a:'Brīvības gatve 193C, 1039 Rīga, Latvia',u:'https://fienta.com/onyx-live-in-riga-2027',
+  t:[['Regular ticket','Incl. VAT','€46.50'],['Meet & greet','19:00–20:00, limited spots','On Fienta']]},
+ {id:'warsaw',n:'Warsaw',d:'16.05',day:'Sunday 16 May 2027',v:'Venue to be announced'},
+ {id:'helsinki',n:'Helsinki',d:'??.05',day:'May 2027',v:'Venue to be announced'},
+ {id:'stockholm',n:'Stockholm',d:'??.05',day:'May 2027',v:'Venue to be announced'},
+ {id:'vilnius',n:'Vilnius',d:'??.05',day:'May 2027',v:'Venue to be announced'}
+];
+const list=document.getElementById('list'),det=document.getElementById('detail');
+list.innerHTML=C.map(c=>`<div class="row"><button class="city${c.u?'':' soon'}" data-id="${c.id}" aria-controls="panel"><b>${c.n}</b><i>${c.d}</i><small>${c.u?c.v:'Tickets soon'}</small></button>${c.u?`<a class="tk" href="${c.u}" target="_blank" rel="noopener">Tickets</a>`:''}</div>`).join('');
+function show(id,scroll){
+  const c=C.find(x=>x.id===id)||C[0];
+  list.querySelectorAll('.city').forEach(b=>{b.classList.toggle('on',b.dataset.id===c.id);b.setAttribute('aria-pressed',b.dataset.id===c.id)});
+  const left=`<div><h3>${c.n}</h3><div class="dt">${c.day}</div><div class="ven">${c.v}</div>${c.a?`<p class="adr">${c.a}</p>`:''}
+   ${c.u?`<a class="buy" href="${c.u}" target="_blank" rel="noopener">Buy tickets →</a>`:`<span class="buy off">Tickets coming soon</span>`}</div>`;
+  const right=c.u?`<div><div class="lbl" style="margin-top:0">Tickets</div><ul class="tix">${c.t.map(t=>`<li><span>${t[0]}${t[1]?`<em>${t[1]}</em>`:''}</span><span>${t[2]}</span></li>`).join('')}</ul>
+   <div class="lbl">Schedule</div><div class="sched">${S.map(s=>`<div><span>${s[0]}</span><span>${s[1]}</span></div>`).join('')}</div>
+   ${c.vip?`<div class="vip">VIP tables and meet &amp; greet booking via WhatsApp: <a href="https://wa.me/358466316863" target="_blank" rel="noopener">+358 46 631 6863</a></div>`:''}</div>`
+   :`<div><div class="lbl" style="margin-top:0">Status</div><p>The date and venue will be announced soon. Follow Mozaika for the ticket link.</p></div>`;
+  det.innerHTML=left+right;
+  if(scroll)document.getElementById('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+list.addEventListener('click',e=>{const b=e.target.closest('.city');if(!b)return;try{history.replaceState(null,'','#'+b.dataset.id)}catch(_){}show(b.dataset.id,true)});
+const h=()=>show(location.hash.slice(1),false);
+addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+h();
+}
+</script>
+</body>
+</html>
