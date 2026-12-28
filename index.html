@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ONYX Live in Europe 2027</title>
-<meta name="claude:search" content="One-page ticket site for the ONYX European tour in May 2027, presented by Mozaika. Visitors pick a city, see the venue, date and schedule, and follow a button to buy tickets on Fienta. Styled like the tour poster: off-white and black with red, bold condensed type and a black-and-white band photo. A tour dates page or link-in-bio ticket hub.">
+<meta name="claude:search" content="One-page ticket site for the ONYX European tour in May 2027, presented by Mozaika. Visitors see the Stockholm show's venue, date and schedule, and follow a button to buy tickets on Fienta. Styled like the tour poster: off-white and black with red, bold condensed type and a black-and-white band photo. A tour dates page or link-in-bio ticket hub.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -45,7 +45,7 @@ a{color:inherit}
 .pick{padding:34px 0 40px}
 .pick h2{font:700 clamp(30px,6vw,52px)/1 Oswald,sans-serif;text-transform:uppercase;border-bottom:4px solid var(--red);padding-bottom:12px;margin-bottom:6px}
 .pick p.hint{color:var(--mute);margin:10px 0 18px;font-size:15px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px}
 .city{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:16px 4px 14px;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
 .city b{font:700 clamp(26px,4.4vw,40px)/1 Oswald,sans-serif;text-transform:uppercase}
 .city i{font:700 clamp(24px,4vw,36px)/1 Oswald,sans-serif;font-style:normal}
@@ -63,7 +63,7 @@ a{color:inherit}
 <section class="pick" id="tickets">
   <div class="w">
     <h2>Tour dates / Tickets</h2>
-    <p class="hint">Choose your city to see the venue and buy tickets.</p>
+    <p class="hint">Get your tickets on Fienta.</p>
     <div class="grid" id="list"></div>
   </div>
 </section>
@@ -102,7 +102,7 @@ footer p{color:var(--mute);font-size:14px;margin:12px 0 0}
 </style>
 <footer>
   <div class="w">
-    <img src="partners.png" alt="Good Friday Entertainment, Helitehas, 180">
+    <img src="partners.png?v=2" alt="Good Friday Entertainment, 180">
     <div class="e">Europe</div>
     <p>Organiser: Mozaika Production · mozaika.fin@gmail.com · +358 44 985 5382</p>
   </div>
@@ -110,23 +110,17 @@ footer p{color:var(--mute);font-size:14px;margin:12px 0 0}
 
 <script>
 {
-const S=[['19:00','Meet & greet (limited spots)'],['20:00','Doors open · DJ warm-up'],['21:00','ONYX live']];
+const S=[['19:00','Doors open'],['23:00','End']];
 const C=[
- {id:'tallinn',n:'Tallinn',d:'14.05',day:'Friday 14 May 2027',v:'Helitehas',a:'Madara tänav 22a, 10613 Tallinn, Estonia',u:'https://fienta.com/onyx-live-in-tallinn-2027',
-  t:[['Standard','','€42.00'],['VIP','Limited. Option to reserve a table with snacks','€77.70']],vip:true},
- {id:'riga',n:'Riga',d:'15.05',day:'Saturday 15 May 2027',v:'Melnā Piektdiena',a:'Brīvības gatve 193C, 1039 Rīga, Latvia',u:'https://fienta.com/onyx-live-in-riga-2027',
-  t:[['Regular ticket','Incl. VAT','€46.50'],['Meet & greet','19:00–20:00, limited spots','On Fienta']]},
- {id:'warsaw',n:'Warsaw',d:'16.05',day:'Sunday 16 May 2027',v:'Venue to be announced'},
- {id:'helsinki',n:'Helsinki',d:'??.05',day:'May 2027',v:'Venue to be announced'},
- {id:'stockholm',n:'Stockholm',d:'??.05',day:'May 2027',v:'Venue to be announced'},
- {id:'vilnius',n:'Vilnius',d:'??.05',day:'May 2027',v:'Venue to be announced'}
+ {id:'stockholm',n:'Stockholm',d:'14.05',day:'Friday 14 May 2027',v:'Fryshuset Klubben',a:'Mårtensdalsgatan 2-8, 120 30 Stockholm, Sweden',u:'https://fienta.com/onyx-live-in-stockholm-2027',
+  t:[['Regular','Incl. VAT','435 SEK'],['VIP','Incl. VAT','950 SEK']],x:'DJ TTL · 18+',vip:true}
 ];
 const list=document.getElementById('list'),det=document.getElementById('detail');
 list.innerHTML=C.map(c=>`<div class="row"><button class="city${c.u?'':' soon'}" data-id="${c.id}" aria-controls="panel"><b>${c.n}</b><i>${c.d}</i><small>${c.u?c.v:'Tickets soon'}</small></button>${c.u?`<a class="tk" href="${c.u}" target="_blank" rel="noopener">Tickets</a>`:''}</div>`).join('');
 function show(id,scroll){
   const c=C.find(x=>x.id===id)||C[0];
   list.querySelectorAll('.city').forEach(b=>{b.classList.toggle('on',b.dataset.id===c.id);b.setAttribute('aria-pressed',b.dataset.id===c.id)});
-  const left=`<div><h3>${c.n}</h3><div class="dt">${c.day}</div><div class="ven">${c.v}</div>${c.a?`<p class="adr">${c.a}</p>`:''}
+  const left=`<div><h3>${c.n}</h3><div class="dt">${c.day}</div><div class="ven">${c.v}</div>${c.a?`<p class="adr">${c.a}</p>`:''}${c.x?`<p class="adr"><b>${c.x}</b></p>`:''}
    ${c.u?`<a class="buy" href="${c.u}" target="_blank" rel="noopener">Buy tickets →</a>`:`<span class="buy off">Tickets coming soon</span>`}</div>`;
   const right=c.u?`<div><div class="lbl" style="margin-top:0">Tickets</div><ul class="tix">${c.t.map(t=>`<li><span>${t[0]}${t[1]?`<em>${t[1]}</em>`:''}</span><span>${t[2]}</span></li>`).join('')}</ul>
    <div class="lbl">Schedule</div><div class="sched">${S.map(s=>`<div><span>${s[0]}</span><span>${s[1]}</span></div>`).join('')}</div>
