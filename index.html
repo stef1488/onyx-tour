@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ONYX Live in Europe 2027</title>
-<meta name="claude:search" content="One-page ticket site for the ONYX European tour in May 2027, presented by Mozaika. Visitors see the Stockholm show's venue, date and schedule, and follow a button to buy tickets on Fienta. Styled like the tour poster: off-white and black with red, bold condensed type and a black-and-white band photo. A tour dates page or link-in-bio ticket hub.">
+<meta name="claude:search" content="One-page ticket site for the ONYX European tour in May 2027, presented by Mozaika. Visitors pick a city, see the venue, date and prices, and follow a button to buy tickets on Fienta. Styled like the tour poster: off-white and black with red, bold condensed type and a black-and-white band photo. A tour dates page or link-in-bio ticket hub.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -45,7 +45,7 @@ a{color:inherit}
 .pick{padding:34px 0 40px}
 .pick h2{font:700 clamp(30px,6vw,52px)/1 Oswald,sans-serif;text-transform:uppercase;border-bottom:4px solid var(--red);padding-bottom:12px;margin-bottom:6px}
 .pick p.hint{color:var(--mute);margin:10px 0 18px;font-size:15px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
 .city{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:16px 4px 14px;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
 .city b{font:700 clamp(26px,4.4vw,40px)/1 Oswald,sans-serif;text-transform:uppercase}
 .city i{font:700 clamp(24px,4vw,36px)/1 Oswald,sans-serif;font-style:normal}
@@ -63,7 +63,7 @@ a{color:inherit}
 <section class="pick" id="tickets">
   <div class="w">
     <h2>Tour dates / Tickets</h2>
-    <p class="hint">Get your tickets on Fienta.</p>
+    <p class="hint">Choose your city to see the venue and buy tickets.</p>
     <div class="grid" id="list"></div>
   </div>
 </section>
@@ -110,10 +110,11 @@ footer p{color:var(--mute);font-size:14px;margin:12px 0 0}
 
 <script>
 {
-const S=[['19:00','Doors open'],['23:00','End']];
 const C=[
  {id:'stockholm',n:'Stockholm',d:'14.05',day:'Friday 14 May 2027',v:'Fryshuset Klubben',a:'Mårtensdalsgatan 2-8, 120 30 Stockholm, Sweden',u:'https://fienta.com/onyx-live-in-stockholm-2027',
-  t:[['Regular','Incl. VAT','435 SEK'],['VIP','Incl. VAT','950 SEK']],x:'DJ TTL · 18+',vip:true}
+  t:[['Regular','Incl. VAT','435 SEK'],['VIP','Incl. VAT','950 SEK']],x:'DJ TTL · 18+',s:[['19:00','Doors open'],['23:00','End']],w:'VIP tables and meet &amp; greet'},
+ {id:'belgrade',n:'Belgrade',d:'29.05',day:'Saturday 29 May 2027',v:'Dorćol Platz',a:'Dobračina 59b, 11000 Belgrade, Serbia',u:'https://fienta.com/onyx-live-in-belgrade-2027',
+  t:[['Regular','','2750 RSD']],x:'DJ TTL · 18+',w:'Meet &amp; greet'}
 ];
 const list=document.getElementById('list'),det=document.getElementById('detail');
 list.innerHTML=C.map(c=>`<div class="row"><button class="city${c.u?'':' soon'}" data-id="${c.id}" aria-controls="panel"><b>${c.n}</b><i>${c.d}</i><small>${c.u?c.v:'Tickets soon'}</small></button>${c.u?`<a class="tk" href="${c.u}" target="_blank" rel="noopener">Tickets</a>`:''}</div>`).join('');
@@ -123,8 +124,8 @@ function show(id,scroll){
   const left=`<div><h3>${c.n}</h3><div class="dt">${c.day}</div><div class="ven">${c.v}</div>${c.a?`<p class="adr">${c.a}</p>`:''}${c.x?`<p class="adr"><b>${c.x}</b></p>`:''}
    ${c.u?`<a class="buy" href="${c.u}" target="_blank" rel="noopener">Buy tickets →</a>`:`<span class="buy off">Tickets coming soon</span>`}</div>`;
   const right=c.u?`<div><div class="lbl" style="margin-top:0">Tickets</div><ul class="tix">${c.t.map(t=>`<li><span>${t[0]}${t[1]?`<em>${t[1]}</em>`:''}</span><span>${t[2]}</span></li>`).join('')}</ul>
-   <div class="lbl">Schedule</div><div class="sched">${S.map(s=>`<div><span>${s[0]}</span><span>${s[1]}</span></div>`).join('')}</div>
-   ${c.vip?`<div class="vip">VIP tables and meet &amp; greet booking via WhatsApp: <a href="https://wa.me/358466316863" target="_blank" rel="noopener">+358 46 631 6863</a></div>`:''}</div>`
+   ${c.s?`<div class="lbl">Schedule</div><div class="sched">${c.s.map(s=>`<div><span>${s[0]}</span><span>${s[1]}</span></div>`).join('')}</div>`:''}
+   ${c.w?`<div class="vip">${c.w} booking via WhatsApp: <a href="https://wa.me/358466316863" target="_blank" rel="noopener">+358 46 631 6863</a></div>`:''}</div>`
    :`<div><div class="lbl" style="margin-top:0">Status</div><p>The date and venue will be announced soon. Follow Mozaika for the ticket link.</p></div>`;
   det.innerHTML=left+right;
   if(scroll)document.getElementById('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
